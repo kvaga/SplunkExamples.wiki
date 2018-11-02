@@ -1,9 +1,5 @@
 Welcome to the SplunkExamples wiki!
-
-# Включение SplunkForwarder в существующий Cluster
-Для примера, имя головы сервера-кластера: cluster_server_host
-Строки с ">" для исполнения в shell из под пользователя с правами на чтение логов – чаще всего это logreader или владелец 
-
+### Установка SplunkForwarder
 ```bash
 cd /opt
 mkdir splunk && cd splunk
@@ -11,6 +7,13 @@ scp logreader@cluster_server_host:/opt/splunkforwarder-7.1.0-2e75b3406c5b-Linux-
 tar xzvf splunkforwarder-*.tgz
 cd splunkforwarder/bin
 ./splunk start
+```
+
+### Включение SplunkForwarder в существующий Cluster
+Для примера, имя головы сервера-кластера: cluster_server_host
+Строки с ">" для исполнения в shell из под пользователя с правами на чтение логов – чаще всего это logreader или владелец 
+
+```bash
 ./splunk add forward-server cluster_server_host.ca.sbrf.ru:9997
 ./splunk set deploy-poll cluster_server_host.ca.sbrf.ru:8089
 ./splunk restart
