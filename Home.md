@@ -4,7 +4,7 @@ Welcome to the SplunkExamples wiki!
 Для примера, имя головы сервера-кластера: cluster_server_host
 Строки с ">" для исполнения в shell из под пользователя с правами на чтение логов – чаще всего это logreader или владелец 
 
-```
+```bash
 cd /opt
 mkdir splunk && cd splunk
 scp logreader@cluster_server_host:/opt/splunkforwarder-7.1.0-2e75b3406c5b-Linux-x86_64.tgz .
