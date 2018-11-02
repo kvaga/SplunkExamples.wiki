@@ -10,8 +10,7 @@ cd splunkforwarder/bin
 ```
 
 ### Включение SplunkForwarder в существующий Cluster
-Для примера, имя головы сервера-кластера: cluster_server_host
-Строки с ">" для исполнения в shell из под пользователя с правами на чтение логов – чаще всего это logreader или владелец 
+Для примера, имя головы сервера-кластера: cluster_server_host. Выполненяем в shell из под пользователя с правами на чтение логов – чаще всего это logreader или владелец 
 
 ```bash
 ./splunk add forward-server cluster_server_host.ca.sbrf.ru:9997
