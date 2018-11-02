@@ -13,8 +13,8 @@ cd splunkforwarder/bin
 Для примера, имя головы сервера-кластера: cluster_server_host. Выполненяем в shell из под пользователя с правами на чтение логов – чаще всего это logreader или владелец 
 
 ```bash
-./splunk add forward-server cluster_server_host.ca.sbrf.ru:9997
-./splunk set deploy-poll cluster_server_host.ca.sbrf.ru:8089
+./splunk add forward-server cluster_server_host.domain.ru:9997
+./splunk set deploy-poll cluster_server_host.domain.ru:8089
 ./splunk restart
 ./splunk list forward-server
 ```
