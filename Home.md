@@ -1,6 +1,7 @@
 Welcome to the SplunkExamples wiki!
 
-Включение SplunkForwarder в существующий Cluster. Для примера, имя головы сервера-кластера: cluster_server_host
+# Включение SplunkForwarder в существующий Cluster
+Для примера, имя головы сервера-кластера: cluster_server_host
 Строки с ">" для исполнения в shell из под пользователя с правами на чтение логов – чаще всего это logreader или владелец 
 
 cd /opt
