@@ -18,3 +18,8 @@ cd splunkforwarder/bin
 ./splunk restart
 ./splunk list forward-server
 ```
+
+### Применение новых настроек кластера ко всем форвардерам
+```bash
+splunk reload deploy-server
+```
