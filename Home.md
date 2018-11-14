@@ -23,3 +23,9 @@ cd splunkforwarder/bin
 ```bash
 splunk reload deploy-server
 ```
+### CLI dump data
+CLI output command example
+This CLI example takes events from the _internal index that occur within the time range specified by the search string and outputs 200,000 of them in raw data format to the file test123.dmp.
+```
+splunk search "index=_internal earliest=09/14/2015:23:59:00 latest=09/16/2015:01:00:00 " -output rawdata -maxout 200000 > c:/test123.dmp 
+```
