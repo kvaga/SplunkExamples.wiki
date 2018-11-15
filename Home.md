@@ -29,3 +29,13 @@ This CLI example takes events from the _internal index that occur within the tim
 ```
 splunk search "index=_internal earliest=09/14/2015:23:59:00 latest=09/16/2015:01:00:00 " -output rawdata -maxout 200000 > c:/test123.dmp 
 ```
+
+### Смена пароля на форвардерах
+```
+vi /opt/splunk/splunkforwarder/etc/passwd
+```
+заменяем содержимое на данные с другого сервера, для которого известны логин\пароль.
+Обязательно делаем рестарт
+```
+/opt/splunk/splunkforwarder/bin/splunk restart
+```
