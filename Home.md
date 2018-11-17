@@ -26,16 +26,45 @@ splunk reload deploy-server
 ### CLI dump data
 CLI output command example
 This CLI example takes events from the _internal index that occur within the time range specified by the search string and outputs 200,000 of them in raw data format to the file test123.dmp.
-```
+```bash
 splunk search "index=_internal earliest=09/14/2015:23:59:00 latest=09/16/2015:01:00:00 " -output rawdata -maxout 200000 > c:/test123.dmp 
 ```
 
 ### Смена пароля на форвардерах
-```
+```bash
 vi /opt/splunk/splunkforwarder/etc/passwd
 ```
 заменяем содержимое на данные с другого сервера, для которого известны логин\пароль.
 Обязательно делаем рестарт
-```
+```bash
 /opt/splunk/splunkforwarder/bin/splunk restart
+```
+
+### Зависимость панелей от токенов
+Наложим условие, что если значение поле lat (широта) будет пустым, то токена не будет, а если значение присутствует, то зададим токену какое-нибудь значение. 
+```bash
+  <search id="map_search">    
+    <query>
+      | makeresults | eval ipaddr="$ipaddr$" | iplocation ipaddr
+    </query>
+    <progress>
+      <condition match='$result.lat$!=""'>
+        <set token="show_map">true</set>
+      </condition>
+      <condition>
+        <unset token="show_map"></unset>
+      </condition>
+    </progress>
+  </search>
+```
+А далее устанавливаем зависимость панели с картой от этого токена. 
+``` bash
+    <panel depends="$show_map$">
+      <map>
+        <title>The map shows up if geostats can determine lat and lon</title>
+        <search base="map_search">
+          <query>geostats count by ipaddr</query>
+        </search>
+      </map>
+    </panel>
 ```
