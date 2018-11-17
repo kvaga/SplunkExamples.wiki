@@ -5,4 +5,4 @@
 ```bash
 earliest=$earliest$ latest=$latest$ index="_internal" $click.name2$ | timechart count by status
 ```
-* and pick up 'Global' value from the drop down 'Time range'
+* and pick up 'Global' value from the drop down list 'Time range'
