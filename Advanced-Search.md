@@ -1,6 +1,6 @@
 ### How to show ID and OperationName which have max Duration for this table
-```bash
 Given:
+```bash
  ID, OperationName, Duration
  1, oper_x, 114
  2, oper_x, 117
