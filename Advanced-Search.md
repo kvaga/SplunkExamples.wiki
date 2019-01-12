@@ -16,10 +16,17 @@ ID, OperationName, Duration
 3, oper_c, 76
 6, oper_z, 128
 ```
-Solution:
+Solution 1:
 ```bash
 index="test" 
 | eventstats max(Duration) as maxDuration by OperationName
 | where maxDuration=Duration
 | table ID,OperationName,Duration
+```
+Solution 2:
+```bash
+index="test"
+|sort 0 - Duration
+|dedup OperationName 
+| table ID, OperationName, Duration
 ```
