@@ -1,6 +1,6 @@
 ### How to show ID and OperationName which have max Duration for this table
 Given:
-```bash
+```sql
  ID, OperationName, Duration
  1, oper_x, 114
  2, oper_x, 117
@@ -10,7 +10,7 @@ Given:
  6, oper_z, 128
 ```
 Result:
-```bash
+```sql
 ID, OperationName, Duration
 2, oper_x, 117
 3, oper_c, 76
@@ -24,7 +24,7 @@ index="test"
 | table ID,OperationName,Duration
 ```
 Solution 2:
-```bash
+```sql
 index="test"
 |sort 0 - Duration
 |dedup OperationName 
