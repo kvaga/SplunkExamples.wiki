@@ -17,7 +17,7 @@ ID, OperationName, Duration
 6, oper_z, 128
 ```
 Solution 1:
-```python
+```sql
 index="test" 
 | eventstats max(Duration) as maxDuration by OperationName
 | where maxDuration=Duration
