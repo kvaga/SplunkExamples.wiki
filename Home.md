@@ -9,6 +9,11 @@ cd splunkforwarder/bin
 ./splunk start
 ```
 
+### Удаленный рестарт всех 
+```bash
+for server in hostname1 hostname2 hostname3; do echo server=$server; curl -k -u admin:splunklt -XPOST https://$i:8089/services/server/control/restart; done;
+```
+
 ### Включение SplunkForwarder в существующий Cluster
 Для примера, имя головы сервера-кластера: cluster_server_host. Выполненяем в shell из под пользователя с правами на чтение логов – чаще всего это logreader или владелец 
 
