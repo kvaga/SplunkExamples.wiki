@@ -13,7 +13,7 @@ cd splunkforwarder/bin
 ```bash
 for server in hostname1 hostname2 hostname3; 
 do echo server=$server; 
-curl -k -u admin:splunklt -XPOST https://$i:8089/services/server/control/restart; 
+curl -k -u admin:admin -XPOST https://$i:8089/services/server/control/restart; 
 done;
 ```
 
