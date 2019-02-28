@@ -11,7 +11,10 @@ cd splunkforwarder/bin
 
 ### Удаленный рестарт всех 
 ```bash
-for server in hostname1 hostname2 hostname3; do echo server=$server; curl -k -u admin:splunklt -XPOST https://$i:8089/services/server/control/restart; done;
+for server in hostname1 hostname2 hostname3; 
+do echo server=$server; 
+curl -k -u admin:splunklt -XPOST https://$i:8089/services/server/control/restart; 
+done;
 ```
 
 ### Включение SplunkForwarder в существующий Cluster
