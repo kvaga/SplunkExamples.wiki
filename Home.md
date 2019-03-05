@@ -76,3 +76,12 @@ vi /opt/splunk/splunkforwarder/etc/passwd
       </map>
     </panel>
 ```
+### Удаленная перезагрузка SF
+```bash
+for i in serverNameListDelimeteredBySpace; do echo serverName=$i; curl -k -u admin:changeme -XPOST https://$i:8089/services/server/control/restart; done;
+```
+
+### Удаленное изменение deployment сервера на SF
+```bash
+for i in serverNameListDelimeteredBySpace; do echo serverName=$i; curl -k -u admin:changeme https://$i:8089/services/deployment/client/target-broker:deploymentServer/ -d targetUri=deploymentServerName.domain:8089; done;
+```
