@@ -84,4 +84,9 @@ for i in serverNameListDelimeteredBySpace; do echo serverName=$i; curl -k -u adm
 ### Удаленное изменение deployment сервера на SF
 ```bash
 for i in serverNameListDelimeteredBySpace; do echo serverName=$i; curl -k -u admin:changeme https://$i:8089/services/deployment/client/target-broker:deploymentServer/ -d targetUri=deploymentServerName.domain:8089; done;
+
+или более правильно так:
+
+for i in serverNameListDelimeteredBySpace; do echo serverName=$i; curl -k -u admin:changeme https://$i:8089/services/deployment/client/config/ -d targetUri=deploymentServerName.domain:8089; done;
 ```
+после выполнения данной команды требуется обязательная перезагрузка SF (см. выше)
