@@ -98,3 +98,21 @@ for i in $serverNameListDelimeteredBySpace;
 done;
 ```
 после выполнения данной команды требуется обязательная перезагрузка SF (см. выше)
+
+В случае возникновения проблем вида:
+```
+INFO  HealthChangeReporter - feature="BatchReader-0" indicator="data_out_rate" previous_color=yellow color=red due_to_threshold_value=2 measured_value=2 reason="The monitor input cannot produce data because splunkd's processing queues are full.  This will be caused by inadequate indexing or forwarding rate, or a sudden burst of incoming data."
+```
+необходимо выполнить следующее:
+на сервере Splunk:
+```
+\etc\system\local\inputs.conf 
+[splunktcp://9997]
+queueSize = 10MB #<-- 
+```
+На форвардерах:
+```
+\etc\system\local\server.conf
+[queue=parsingQueue]
+maxSize = 30MB #<--
+```
