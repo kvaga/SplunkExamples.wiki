@@ -126,3 +126,17 @@ maxSize = 30MB #<--
 ./splunk set log-level TailingProcessor -level DEBUG
 ./splunk set log-level TailReader -level DEBUG
 ```
+
+Troubleshooting:
+1. Если встречаем проблемы вида
+```
+05-22-2019 12:39:55.301 +0300 WARN  FileClassifierManager - The file '/mnt/ontib-008/tmp/UKO52/cod99_calc.2019-05-08_17.log' is invalid. Reason: binary
+```
+то необходимо поправить props.conf следующим образом:
+```
+# vi /opt/splunkforwarder/etc/system/local/props.conf
+[cod99]
+CHARSET=AUTO
+NO_BINARY_CHECK=true
+```
+где cod99 - это sourcetype из файла inputs.conf
