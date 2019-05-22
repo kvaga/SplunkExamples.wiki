@@ -117,3 +117,12 @@ queueSize = 10MB #<--
 [queue=parsingQueue]
 maxSize = 30MB #<--
 ```
+
+Расширенное логирование для splunkd.log:
+```
+./splunk set log-level FileClassifierManager -level DEBUG
+./splunk set log-level FileClassifier -level DEBUG
+./splunk set log-level WatchedFile -level DEBUG
+./splunk set log-level TailingProcessor -level DEBUG
+./splunk set log-level TailReader -level DEBUG
+```
