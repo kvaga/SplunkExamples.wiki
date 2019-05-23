@@ -1,7 +1,7 @@
 # SplunkForwarder
 Проверка занятости\загруженности очередей
 ```
-index="_internal" host="sbt-oabs-1105.vm.mos.cloud.sbrf.ru" "Metrics - group=Queue"
+index="_internal" host="splunk.forwarder.server" "Metrics - group=Queue"
 | eval percentQueueBusy=round(current_size_kb/max_size_kb*100, 1)
 |table name percentQueueBusy
 |sort - percentQueueBusy
