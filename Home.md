@@ -140,3 +140,11 @@ CHARSET=AUTO
 NO_BINARY_CHECK=true
 ```
 где cod99 - это sourcetype из файла inputs.conf
+
+
+1) Export the logs with incorrect sourcetype so you have the raw, original logs:
+
+ splunk search "index=myindex sourcetype=wrong_source_type" -maxour 0 > raw.logs
+2) Delete the logs with incorrect sourcetype. You have to add the delete role to your account before doing this:
+
+ index=myindex sourcetype=wrong_source_type | delete
