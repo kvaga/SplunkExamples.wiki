@@ -148,3 +148,13 @@ NO_BINARY_CHECK=true
 2) Delete the logs with incorrect sourcetype. You have to add the delete role to your account before doing this:
 
  index=myindex sourcetype=wrong_source_type | delete
+
+
+Sorry to resurrect an old post but I'm hoping that my comment/query will prompt an expert to advise me on the same subject rather than reasking the same question in a new post.
+
+Would it not be possible, disk space permitting, to read the data from the original source and re-index it to a new index?
+
+I.e.
+
+ index=original_index sourcetype=original_sourcetype host=xyz | collect index=new_index sourcetype=new_sourcetype host=xyz
+
