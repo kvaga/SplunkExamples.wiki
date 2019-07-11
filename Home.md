@@ -1,4 +1,14 @@
 Welcome to the SplunkExamples wiki!
+### Перечитать файлы splunkforwsrder'ом
+Recommended : reindex just one file : change the crc of the file.
+edit the file, add a first line, by example a comment." # splunk reindex".
+The tailing processor will compare the CRC of the first 256 chars of the file with the list he maintains, and will detect the file as a new one, and index it.
+
+variant : if you are already using the option crcSalt=, then the path+filename is used on the crc calculation. Then you just need to rename the file, or move it.
+
+Big guns : reset the forwarder for all logs, blow the fishbucket index that contain the position for each monitored files. Beware all will be reindexed.
+ ./splunk stop ./splunk clean eventdata -index _fishbucket 
+
 ### Установка SplunkForwarder
 ```bash
 cd /opt
