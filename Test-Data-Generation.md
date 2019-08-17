@@ -13,5 +13,5 @@
 | addinfo
 | collect index=mysummary marker="summary_type=vpn, summary_span=3600, summary_method=bin, search_name=\"vpn starts and stops\""
 ``` 
-addinfo - command ensures that the search results contain fields that specify when the search was run to populate these particular index values.  
-marker - astring, usually of key-value pairs, to append to each event written out. Each key-value pair must be separated by a comma and a space.
+* addinfo - command ensures that the search results contain fields that specify when the search was run to populate these particular index values.  
+* marker - astring, usually of key-value pairs, to append to each event written out. Each key-value pair must be separated by a comma and a space.
