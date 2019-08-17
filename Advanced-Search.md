@@ -34,7 +34,7 @@ index="test"
 ### Calculate exact duration of a global operation
 Global operation consists of internal suboperations. We need to know a clear duration of global operation
 Test set #1:
-```
+```sql
 hash,globalOperation,T
 ft2g6s4dr4,createAccount,123
 j3j3455fsd,closeAccount,559
@@ -46,7 +46,7 @@ j34hrh3ffj,payment,4682
 95s9345sdf,reversalPayment,4979
 ```
 Test set #2:
-```
+```sql
 hash,internalOperation,T
 ft2g6s4dr4,mmt:oper1,12
 ft2g6s4dr4,mmt:oper2,7
@@ -78,7 +78,7 @@ js53456fsd,mmt:oper6,25
 95s9345sdf,qweper1,343
 ```
 Query:
-```
+```sql
 index=main
 | where isnotnull(globalOperation)
 | stats sum(T) as tGlobal by hash
@@ -88,7 +88,7 @@ index=main
 | fields hash tGlobal tInternal duration_of_tGlobal
 ```
 Result:
-```
+```sql
 hash         tGlobal  tInternal duration_of_tGlobal
 95s9345sdf	4979	343	4636
 95s93dfsdf	979	155	824
