@@ -1,3 +1,4 @@
+```
 cbp_kafka_max_capacity_network_RequestMetrics_RequestsPerSec_Produce
 <mbean domain="kafka.network" properties="type=RequestMetrics,name=RequestsPerSec,request=Produce"> 
 <attribute name="OneMinuteRate" outputname="OneMinuteRate"/>
@@ -67,3 +68,4 @@ index="pprb_ts_usvit" sourcetype="jmx" mbean_property_name=RequestsPerSec
 index="pprb_ts_usvit" sourcetype="jmx" mbean_property_name=*TimeMs
 | eval metric=host+"_"+mbean_property_name
 | timechart avg(99thPercentile) by metric
+```
