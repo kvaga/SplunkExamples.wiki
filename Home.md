@@ -168,3 +168,21 @@ I.e.
 
  index=original_index sourcetype=original_sourcetype host=xyz | collect index=new_index sourcetype=new_sourcetype host=xyz
 
+### Delete EVERYTHING in an index, you need to use the clean command from the command line.
+```
+splunk clean eventdata -index  <`indexname`>
+```
+see Remove indexed data from Splunk for more detail
+
+### Delete specific events
+you need to add the "can_delete" roll to your account, search for the data to delete and then pipe to the delete command. For example from the search bar of your browser to delete < mydata> older than a year :-
+```
+index=main sourcetype=<mydata>  latest=-1y  ` | delete`
+```
+### Automatically delete data in an index older than an age
+you need to set the frozenTimePeriodInSecs attribute in indexes.conf. eg. to set the default to delete data after 1 year use :-
+```
+[default] frozenTimePeriodInSecs = 31536000
+```
+see Set a retirement and archiving policy for more detail
+
