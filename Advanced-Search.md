@@ -99,3 +99,10 @@ j34hrh3ffj	4682	 	4682
 j3j3455fsd	559	272	287
 js53456fsd	1559	59	1500
 ```
+
+### Search max delay between events
+```sql
+ ...
+ | streamstats current=t window=2 range(_time) AS duration BY host 
+ | stats min(duration) AS Min max(duration) AS Max avg(duration) AS Avg BY host
+```
