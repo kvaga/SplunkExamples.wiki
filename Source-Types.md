@@ -13,3 +13,8 @@ category = Custom
 disabled = false
 pulldown_type = true
 ```
+etc/system/local/limits.conf
+```bash
+[rex]
+match_limit = 10000000
+```
